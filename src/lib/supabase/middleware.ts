@@ -31,9 +31,10 @@ export async function updateSession(request: NextRequest) {
   } = await supabase.auth.getUser()
 
   // Protect dashboard routes
-  const isAuthPage = request.nextUrl.pathname.startsWith('/login') ||
-    request.nextUrl.pathname.startsWith('/signup')
-  const isDashboard = request.nextUrl.pathname.startsWith('/map') ||
+  const isAuthPage =
+    request.nextUrl.pathname.startsWith('/login') || request.nextUrl.pathname.startsWith('/signup')
+  const isDashboard =
+    request.nextUrl.pathname.startsWith('/map') ||
     request.nextUrl.pathname.startsWith('/feed') ||
     request.nextUrl.pathname.startsWith('/profile')
 

@@ -6,11 +6,12 @@
   "dev": "next dev",
   "build": "next build",
   "start": "next start",
-  "lint": "next lint",
-  "lint:fix": "next lint --fix",
+  "lint": "eslint src --ext .ts,.tsx",
+  "lint:fix": "eslint src --ext .ts,.tsx --fix",
   "format": "prettier --write \"src/**/*.{ts,tsx}\"",
   "format:check": "prettier --check \"src/**/*.{ts,tsx}\"",
-  "type-check": "tsc --noEmit"
+  "type-check": "tsc --noEmit",
+  "pre-deploy": "npx tsx scripts/pre-deploy-check.ts"
 },
   "dependencies": {
     "@supabase/ssr": "^0.10.3",
@@ -32,6 +33,7 @@
     "eslint-config-next": "16.2.6",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-import": "^2.32.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
     "prettier": "^3.8.3",
     "tailwindcss": "^4",
     "typescript": "^5"
